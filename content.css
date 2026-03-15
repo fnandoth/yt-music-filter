@@ -1,0 +1,66 @@
+/* YT Music Filter - Content Styles */
+
+/*
+ * Items de la COLA del reproductor:
+ * visibility:hidden + height:0 → invisibles pero PRESENTES en el DOM.
+ * CRÍTICO: no usar display:none aquí porque la extensión necesita
+ * leer el título de estos elementos para saber si la próxima canción
+ * está bloqueada antes de que empiece a reproducirse.
+ */
+ytmusic-player-queue-item.ytmf-blocked {
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  border: none !important;
+}
+
+/*
+ * Items de listas / playlists fuera de la cola:
+ * Estos sí se pueden ocultar completamente porque
+ * no se usan para detectar la siguiente canción.
+ */
+.ytmf-blocked-list {
+  display: none !important;
+}
+
+/* Notificación de salto */
+#ytmf-notification {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #ff4757;
+  font-family: 'Google Sans', 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 10px 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 71, 87, 0.4);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 71, 87, 0.15);
+  z-index: 999999;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 380px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: ytmf-slide-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes ytmf-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

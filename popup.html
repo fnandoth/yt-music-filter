@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Music Filter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⛔</span>
+        <div class="logo-text">
+          <span class="logo-title">YT Music</span>
+          <span class="logo-sub">Filter</span>
+        </div>
+      </div>
+      <label class="toggle" title="Activar / Desactivar filtro">
+        <input type="checkbox" id="toggleEnabled" />
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+      </label>
+    </header>
+
+    <div class="status-bar" id="statusBar">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Cargando...</span>
+    </div>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-title">Palabras bloqueadas</span>
+        <span class="badge" id="wordCount">0</span>
+      </div>
+
+      <div class="input-row">
+        <input
+          type="text"
+          id="wordInput"
+          class="word-input"
+          placeholder="Agregar palabra o frase..."
+          maxlength="60"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="btn-add" id="btnAdd" title="Agregar">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="word-list" id="wordList">
+        <!-- palabras se insertan aquí -->
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <span class="empty-icon">🎵</span>
+        <p>Sin palabras bloqueadas.<br/>Agrega palabras para filtrar canciones.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button class="btn-clear" id="btnClear">Limpiar todo</button>
+      <span class="footer-hint">Los títulos se normalizan a minúsculas</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
